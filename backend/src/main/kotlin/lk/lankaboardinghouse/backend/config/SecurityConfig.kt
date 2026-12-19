@@ -61,6 +61,9 @@ class SecurityConfig(private val jwtAuthFilter: JwtAuthFilter) {
                 authorize(HttpMethod.GET, "/api/boarding-houses/search", authenticated)
                 authorize(HttpMethod.GET, "/api/boarding-houses/*", authenticated)
 
+                // Admin user management
+                authorize("/api/admin/users/**", hasRole("ADMIN"))
+
                 authorize(anyRequest, authenticated)
             }
             addFilterBefore<UsernamePasswordAuthenticationFilter>(jwtAuthFilter)

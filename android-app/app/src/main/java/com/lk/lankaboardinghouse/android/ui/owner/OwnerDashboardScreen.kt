@@ -21,6 +21,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
 import com.lk.lankaboardinghouse.android.data.model.BoardingHouseResponseDto
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OwnerDashboardScreen(
     ownerId: Long,
@@ -50,7 +51,7 @@ fun OwnerDashboardScreen(
             TextButton(onClick = onLogout) { Text("Logout") }
         }
 
-        TabRow(selectedTabIndex = selectedTab) {
+        PrimaryTabRow(selectedTabIndex = selectedTab) {
             tabs.forEachIndexed { index, title ->
                 Tab(
                     selected = selectedTab == index,

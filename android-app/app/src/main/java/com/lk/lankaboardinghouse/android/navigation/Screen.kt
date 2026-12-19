@@ -11,4 +11,5 @@ sealed class Screen(val route: String) {
     object ListingDetail : Screen("listing_detail/{listingId}") {
         fun createRoute(listingId: Long) = "listing_detail/$listingId"
     }
+    object ChangePassword : Screen("change_password")
 }
