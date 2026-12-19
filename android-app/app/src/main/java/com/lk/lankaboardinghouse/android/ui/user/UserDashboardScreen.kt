@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -30,10 +31,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import coil3.compose.AsyncImage
 import com.lk.lankaboardinghouse.android.data.model.BoardingHouseResponseDto
 
 @Composable
@@ -116,7 +119,6 @@ fun UserDashboardScreen(
                 }
             }
 
-            // Filters appear once a town is chosen
             if (viewModel.selectedTown != null) {
                 Row(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                     OutlinedTextField(
@@ -228,6 +230,16 @@ private fun SearchResultCard(listing: BoardingHouseResponseDto) {
     val context = LocalContext.current
 
     Card(modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
+        if (listing.photoUrls.isNotEmpty()) {
+            AsyncImage(
+                model = listing.photoUrls.first(),
+                contentDescription = listing.title,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(180.dp)
+            )
+        }
         Column(modifier = Modifier.padding(16.dp)) {
             Text(text = listing.title, style = MaterialTheme.typography.titleMedium)
             Text(text = listing.description, style = MaterialTheme.typography.bodyMedium)
