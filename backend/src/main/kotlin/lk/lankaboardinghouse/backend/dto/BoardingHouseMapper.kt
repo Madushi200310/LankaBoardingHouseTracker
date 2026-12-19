@@ -24,6 +24,7 @@ object BoardingHouseMapper {
         ownerPhone = b.owner.phoneNumber,
         status = b.status,
         declineReason = b.declineReason,
-        available = b.available
+        available = b.available,
+        photoUrls = b.photoUrls.toList()
     )
 }
